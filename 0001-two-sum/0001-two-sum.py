@@ -1,10 +1,11 @@
 class Solution:
     def twoSum(self, nums: List[int], target: int) -> List[int]:
-        empty_list=[]
-        for i in range(len(nums)):
-            sub=target-nums[i]
-            sample_list=nums[i+1:]
-            if sub in sample_list:
-                index_of_numbers=sample_list.index(sub)
-                return [i,index_of_numbers+i+1]
+        dict_number={}
+        for i in range(len(nums)-1,-1,-1):
+            sample_sub=target-nums[i]
+            if sample_sub in dict_number:
+                return [i,dict_number[sample_sub]]
+            dict_number[nums[i]]=i
+        
+
         
