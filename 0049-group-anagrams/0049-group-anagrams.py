@@ -16,8 +16,19 @@ class Solution:
         #             merking_list[j]="visited"
         #     result_list.append(group)   
         # return result_list
+
+
+        # default_dict=defaultdict(list)
+        # for i in strs:
+        #     key=tuple(sorted(Counter(i).items()))
+        #     default_dict[key].append(i)
+        # return list(default_dict.values())
+
+
         default_dict=defaultdict(list)
         for i in strs:
-            key=tuple(sorted(Counter(i).items()))
-            default_dict[key].append(i)
+            chara=[0]*26
+            for j in i:
+                chara[ord(j)-ord("a")]+=1 
+            default_dict[tuple(chara)].append(i)
         return list(default_dict.values())
